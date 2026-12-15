@@ -2,7 +2,7 @@
  * dsh-github browser half — one card in the Plugins panel's Official group.
  *
  * The card reads and writes the plugin's own `Config.githubToken` through the
- * configuration form the page hands a `plugins.item` entry (`form.state` and
+ * configuration form the page hands the row configuration entry (`form.state` and
  * `form.mutate`), so the token stays one host-owned field and the host half
  * resolves it on every operation. The browser half deliberately depends on no
  * credentials remote: DSH 0.2.1 no longer exposes one (`remote.credentials` /
@@ -22,6 +22,12 @@ import { SettingsForm, SettingsSecretField } from '@deepseek-ai/dsh-client-ui-pr
 
 /** Dictionary namespace owned by this plugin. */
 export const NS = 'dsh-github'
+/** Package name the bundle patch installs this plugin under. */
+export const PACKAGE_NAME = '@perrylink/dsh-github'
+/** Row id the bundle patch declares for this plugin's configuration entry. */
+export const ROW_ID = 'dsh-github'
+/** The `plugins.row.config` key this bundle's row mounts its card under. */
+export const ROW_CONFIG_KEY = `${PACKAGE_NAME}#${ROW_ID}`
 
 /** Client services this half requires; both are provided by the web shell. */
 export const inject = ['slots', 'locale']
@@ -115,7 +121,7 @@ export interface ConfigFormOp {
 }
 
 /**
- * The configuration-form face the Plugins page hands a `plugins.item` entry.
+ * The configuration-form face the Plugins page hands a row configuration entry.
  * Mirrors the page's own `ConfigPageForm`: a snapshot plus the write action.
  */
 export interface ConfigPageForm<T> {
@@ -245,7 +251,7 @@ export function GithubCard(props: GithubCardProps): ReactNode {
 }
 
 /**
- * Mount the GitHub configuration card into the Plugins panel's Official group.
+ * Mount the GitHub configuration card on this bundle's own row.
  * @param ctx - the browser plugin context.
  */
 export function apply(ctx: ClientContextLike): void {
@@ -261,10 +267,10 @@ export function apply(ctx: ClientContextLike): void {
     document.head.appendChild(tag)
     return () => { tag.remove() }
   }, 'dsh-github: card styles')
-  ctx.slots.inject('plugins.item', () => ctx.slots.register(
+  ctx.slots.inject('plugins.row.config', () => ctx.slots.register(
     {
-      name: 'plugins.item',
-      id: NS,
+      name: 'plugins.row.config',
+      key: ROW_CONFIG_KEY,
       order: 100,
       label: () => t('githubTitle'),
       locale: NS,

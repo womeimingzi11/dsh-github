@@ -2,7 +2,7 @@
  * dsh-github browser half — one card in the Plugins panel's Official group.
  *
  * The card reads and writes the plugin's own `Config.githubToken` through the
- * configuration form the page hands a `plugins.item` entry (`form.state` and
+ * configuration form the page hands the row configuration entry (`form.state` and
  * `form.mutate`), so the token stays one host-owned field and the host half
  * resolves it on every operation. The browser half deliberately depends on no
  * credentials remote: DSH 0.2.1 no longer exposes one (`remote.credentials` /
@@ -20,6 +20,12 @@
 import { type ReactNode } from 'react';
 /** Dictionary namespace owned by this plugin. */
 export declare const NS = "dsh-github";
+/** Package name the bundle patch installs this plugin under. */
+export declare const PACKAGE_NAME = "@perrylink/dsh-github";
+/** Row id the bundle patch declares for this plugin's configuration entry. */
+export declare const ROW_ID = "dsh-github";
+/** The `plugins.row.config` key this bundle's row mounts its card under. */
+export declare const ROW_CONFIG_KEY = "@perrylink/dsh-github#dsh-github";
 /** Client services this half requires; both are provided by the web shell. */
 export declare const inject: string[];
 export interface ClientContextLike {
@@ -73,7 +79,7 @@ export interface ConfigFormOp {
     value?: unknown;
 }
 /**
- * The configuration-form face the Plugins page hands a `plugins.item` entry.
+ * The configuration-form face the Plugins page hands a row configuration entry.
  * Mirrors the page's own `ConfigPageForm`: a snapshot plus the write action.
  */
 export interface ConfigPageForm<T> {
@@ -100,7 +106,7 @@ export interface GithubCardProps {
  */
 export declare function GithubCard(props: GithubCardProps): ReactNode;
 /**
- * Mount the GitHub configuration card into the Plugins panel's Official group.
+ * Mount the GitHub configuration card on this bundle's own row.
  * @param ctx - the browser plugin context.
  */
 export declare function apply(ctx: ClientContextLike): void;
